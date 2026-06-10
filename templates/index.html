@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Monitoring System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Smart Agriculture Demo</p>
+                <h1>作物生长状态监测平台</h1>
+                <p class="hero-text">
+                    基于颜色分割的演示系统，支持模拟农田批量分析和真实图片上传分析，
+                    输出株高、叶面积、生长阶段与可视化报告。
+                </p>
+            </div>
+            <div class="hero-panel">
+                <div class="metric-chip">
+                    <span>分割方法</span>
+                    <strong>ExG + HSV</strong>
+                </div>
+                <div class="metric-chip">
+                    <span>阶段判定</span>
+                    <strong>规则分类</strong>
+                </div>
+                <div class="metric-chip">
+                    <span>报告格式</span>
+                    <strong>CSV / JSON</strong>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-grid">
+            <section class="control-card">
+                <h2>生成模拟数据</h2>
+                <p>自动生成 3 张不同生长阶段的作物图像，并执行整套监测流程。</p>
+                <form method="post" action="{{ url_for('generate_demo') }}">
+                    <button class="primary-button" type="submit">生成并分析模拟样本</button>
+                </form>
+            </section>
+
+            <section class="control-card">
+                <h2>上传真实图片</h2>
+                <p>上传本地作物图像后，系统会立即分割作物并输出测量结果。</p>
+                <form method="post" action="{{ url_for('analyze_upload') }}" enctype="multipart/form-data" class="upload-form">
+                    <label class="file-picker">
+                        <input type="file" name="image" accept=".png,.jpg,.jpeg,.bmp" required>
+                        <span>选择图片文件</span>
+                    </label>
+                    <button class="secondary-button" type="submit">开始分析</button>
+                </form>
+            </section>
+
+            <section class="status-card">
+                <h2>输出说明</h2>
+                <p>每次处理都会刷新报告文件，并保留对应的可视化图像。</p>
+                {% if report_exists %}
+                <div class="report-links">
+                    <a href="{{ url_for('serve_file', category='reports', filename='monitoring_report.csv') }}">下载 CSV 报告</a>
+                    <a href="{{ url_for('serve_file', category='reports', filename='monitoring_report.json') }}">下载 JSON 报告</a>
+                </div>
+                {% else %}
+                <p class="muted">当前还没有可下载的报告，请先运行一次分析。</p>
+                {% endif %}
+            </section>
+        </main>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <section class="flash-stack">
+            {% for category, message in messages %}
+            <div class="flash-item flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </section>
+        {% endif %}
+        {% endwith %}
+
+        <section class="results-section">
+            <div class="section-head">
+                <h2>最近结果</h2>
+                <p>{{ records|length }} 条记录</p>
+            </div>
+
+            {% if records %}
+            <div class="results-grid">
+                {% for record in records %}
+                <article class="result-card">
+                    <div class="image-stack">
+                        <a href="{{ record.image_url }}" target="_blank" rel="noreferrer">
+                            <img src="{{ record.image_url }}" alt="{{ record.filename }}">
+                        </a>
+                        {% if record.visualization_url %}
+                        <a href="{{ record.visualization_url }}" target="_blank" rel="noreferrer">
+                            <img src="{{ record.visualization_url }}" alt="Visualization for {{ record.filename }}">
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div class="result-body">
+                        <h3>{{ record.filename }}</h3>
+                        <p class="stage-pill">{{ record.stage }}</p>
+                        <dl class="metric-list">
+                            <div>
+                                <dt>株高</dt>
+                                <dd>{{ record.height_cm }} cm</dd>
+                            </div>
+                            <div>
+                                <dt>叶面积</dt>
+                                <dd>{{ record.leaf_area_cm2 }} cm²</dd>
+                            </div>
+                            <div>
+                                <dt>时间</dt>
+                                <dd>{{ record.timestamp }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>还没有处理记录。先生成模拟数据，或者上传一张图片。</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

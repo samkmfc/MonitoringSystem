@@ -1,0 +1,29 @@
+[
+  {
+    "filename": "synthetic_crop_01.png",
+    "height_cm": 7.33,
+    "leaf_area_cm2": 79.17,
+    "stage": "苗期 (Seedling)",
+    "timestamp": "2026-06-01T22:48:37",
+    "source_category": "raw",
+    "visualization": "C:\\Users\\Admin\\Downloads\\MonitoringSystem\\data\\visualizations\\synthetic_crop_01_viz.png"
+  },
+  {
+    "filename": "synthetic_crop_02.png",
+    "height_cm": 30.17,
+    "leaf_area_cm2": 132.08,
+    "stage": "生长期 (Vegetative)",
+    "timestamp": "2026-06-01T22:48:38",
+    "source_category": "raw",
+    "visualization": "C:\\Users\\Admin\\Downloads\\MonitoringSystem\\data\\visualizations\\synthetic_crop_02_viz.png"
+  },
+  {
+    "filename": "synthetic_crop_03.png",
+    "height_cm": 59.5,
+    "leaf_area_cm2": 1109.89,
+    "stage": "成熟期 (Mature)",
+    "timestamp": "2026-06-01T22:48:38",
+    "source_category": "raw",
+    "visualization": "C:\\Users\\Admin\\Downloads\\MonitoringSystem\\data\\visualizations\\synthetic_crop_03_viz.png"
+  }
+]

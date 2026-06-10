@@ -1,0 +1,4 @@
+﻿filename,height_cm,leaf_area_cm2,stage,timestamp,source_category,visualization
+synthetic_crop_01.png,7.33,79.17,苗期 (Seedling),2026-06-01T22:48:37,raw,C:\Users\Admin\Downloads\MonitoringSystem\data\visualizations\synthetic_crop_01_viz.png
+synthetic_crop_02.png,30.17,132.08,生长期 (Vegetative),2026-06-01T22:48:38,raw,C:\Users\Admin\Downloads\MonitoringSystem\data\visualizations\synthetic_crop_02_viz.png
+synthetic_crop_03.png,59.5,1109.89,成熟期 (Mature),2026-06-01T22:48:38,raw,C:\Users\Admin\Downloads\MonitoringSystem\data\visualizations\synthetic_crop_03_viz.png
